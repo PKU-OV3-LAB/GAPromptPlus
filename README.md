@@ -20,6 +20,7 @@
 </div>
 
 <p align="center">
+  <a href="https://pku-ov3-lab.github.io/GAPromptPlus/"><strong>Project page</strong></a> &nbsp;·&nbsp;
   <sup>*</sup>Equal contribution&emsp;
   <sup>†</sup>Corresponding author
 </p>

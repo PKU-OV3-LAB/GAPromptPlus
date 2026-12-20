@@ -1,0 +1,6 @@
+# Keep published paper assets and reported results under version control.
+!paper.pdf
+!data/
+!data/**
+!assets/
+!assets/**
