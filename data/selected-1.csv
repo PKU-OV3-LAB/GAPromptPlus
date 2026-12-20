@@ -1,4 +1,0 @@
-method,voting,OBJ_BG,OBJ_ONLY,PB_T50_RS,ModelNet40,GSModel60,uCO3D80
-GAPrompt,False,98.97,96.73,94.31,96.2,91.2,75.3
-GAPrompt++,False,98.97,96.9,95.07,96.4,91.61,76.47
-GAPrompt++,True,99.31,97.07,95.14,97.1,92.55,78.06
