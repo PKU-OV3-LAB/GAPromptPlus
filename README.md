@@ -47,6 +47,38 @@ Prompter locates salient structures, and Prompt Propagation injects these cues
 throughout the frozen backbone. The method is evaluated on object
 classification, part segmentation, and scene semantic segmentation.
 
+## Research overview
+
+A shared point prompt cannot select a different salient region for each object. The journal extension introduces a Keypoint Prompter, multi-granular shifts and propagation. GSModel60 and uCO3D80 evaluate the resulting representations on objects reconstructed with Gaussian splatting and multi-view stereo, respectively.
+
+## Quick start
+
+For a classification run with a publicly available backbone, complete [installation](#installation), download [GSModel60](https://huggingface.co/datasets/zxAi/GSModel60) to `object_level/data/GSModel60`, and obtain the [Point-FEMAE backbone](docs/PRETRAINED_MODELS.md). From the repository root:
+
+```bash
+python tools/verify_dataset_bundle.py object_level/data/GSModel60 --dataset gsmodel60 --check-files
+cd object_level
+python main.py --config cfgs/classification/gapromptpp-point-femae-gsmodel60.yaml --ckpts pretrained_bases/femae-epoch-300.pth
+```
+Keep the published split unchanged. This starts training; voting and non-voting evaluation are separate protocols.
+
+## Selected results
+
+Table II · Overall accuracy (%) under the reported summary protocol. Table III breaks down the backbones; Table IX is a separate controlled architecture comparison.
+
+| Method | Voting | PB_T50_RS | GSModel60 | uCO3D80 |
+| --- | --- | --- | --- | --- |
+| GAPrompt | no | 94.31 | 91.2 | 75.3 |
+| GAPrompt++ | no | 95.07 | 91.61 | 76.47 |
+| GAPrompt++ | yes | 95.14 | 92.55 | 78.06 |
+
+[Experimental data](docs/data/results.json) · [Paper metadata](research.json) · [Model card](https://huggingface.co/zxAi/GAPromptPlus) · [Publication](https://doi.org/10.1109/TPAMI.2026.3729984).
+
+Object accuracy, segmentation mIoU and detection metrics are not interchangeable. Data source, backbone and voting materially affect comparisons.
+
+**Related papers.** [VGP](https://github.com/PKU-OV3-LAB/ICML2025-VGP) · [GAPrompt](https://github.com/PKU-OV3-LAB/ICML2025-GAPrompt) · [3R-Adapter](https://github.com/PKU-OV3-LAB/3R-Adapter).
+
+
 ## Installation
 
 ```bash
