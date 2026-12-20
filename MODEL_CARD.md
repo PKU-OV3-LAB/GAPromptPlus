@@ -17,7 +17,7 @@ datasets:
 
 A shared point prompt cannot select a different salient region for each object. The journal extension introduces a Keypoint Prompter, multi-granular shifts and propagation. GSModel60 and uCO3D80 evaluate the resulting representations on objects reconstructed with Gaussian splatting and multi-view stereo, respectively.
 
-[IEEE TPAMI 2026 paper](https://doi.org/10.1109/TPAMI.2026.3729984) · [arXiv](https://arxiv.org/abs/2609.19716) · [Project](https://pku-ov3-lab.github.io/GAPromptPlus/) · [Code](https://github.com/PKU-OV3-LAB/GAPromptPlus)
+[IEEE TPAMI 2026 paper](https://doi.org/10.1109/TPAMI.2026.3729984) · [arXiv](https://arxiv.org/abs/2609.19716) · [Project](https://azx030512.github.io/papers/gaprompt-plus/) · [Code](https://github.com/PKU-OV3-LAB/GAPromptPlus)
 
 ## Model and weight availability
 

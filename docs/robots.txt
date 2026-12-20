@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://pku-ov3-lab.github.io/GAPromptPlus/sitemap.xml

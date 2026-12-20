@@ -34,3 +34,8 @@ datasets_cache/
 build/
 dist/
 *.egg-info/
+
+# Project site is maintained on the author’s GitHub Pages repository.
+/papers/
+/project-page.zip
+/project-page-preview/

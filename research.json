@@ -12,7 +12,7 @@
   "venue": "IEEE TPAMI 2026",
   "arxiv": "2609.19716",
   "publication": "https://doi.org/10.1109/TPAMI.2026.3729984",
-  "project": "https://pku-ov3-lab.github.io/GAPromptPlus/",
+  "project": "https://azx030512.github.io/papers/gaprompt-plus/",
   "code": "https://github.com/PKU-OV3-LAB/GAPromptPlus",
   "topic_keywords": [
     "point-cloud",
