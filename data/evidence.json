@@ -1,0 +1,381 @@
+{
+  "pdf": "paper.pdf",
+  "pdf_sha256": "7e324c5b3d72608428560bb95f884a790fba626fd5013bb170d7554335682eb7",
+  "dpi": 252,
+  "objects": [
+    {
+      "id": "f1",
+      "label": "Figure 1",
+      "title": "Geometry-aware prompting across scales",
+      "pdf_page": 1,
+      "bbox_pt": [
+        309,
+        183,
+        567,
+        488
+      ],
+      "file": "assets/paper/f1.png",
+      "width": 904,
+      "height": 1068,
+      "sha256": "12994de710ffa2f405aecce7b5a2a7700546e7bd2f2f3ec6452b64a7995d2b7d",
+      "verbatim_pdf_text": "(a) Pre-training           (b) Full Fine-tuning               (c) Vanilla Prompt\n\n\n\n\n\n       Pre-training                  Pre-trained                       Pre-trained\n       Model                  Model                     Model\n\n\n    Pre-training Tasks                      Downstream Tasks\n\n                                                         (d) GAPrompt++\n                                                                                                                            PrompterPointShift\n\n                                                Cross-Attn.\n\n   Parameter-Efficienct                                  Pre-trained\n   Multi-Granular Geometry-Aware                  Model\n\n                          Downstream Tasks\n\n\nFig. 1. Methods for adapting (a) pre-trained 3D vision models. (b) Fine-tuning\nupdates the entire model parameters. (c) Vanilla prompt-based methods adapt\nthe model pre-trained models by reformulating the input at the token level. (d)\nOur GAPrompt++ introduces explicit keypoint prompts and geometry-enhanced\ntoken prompts with instance-specific multi-granular features, extracted by the\nPoint Shift Prompter."
+    },
+    {
+      "id": "f2",
+      "label": "Figure 2",
+      "title": "Prompt-to-input feature correspondence",
+      "pdf_page": 2,
+      "bbox_pt": [
+        45,
+        53,
+        304,
+        208
+      ],
+      "file": "assets/paper/f2.png",
+      "width": 907,
+      "height": 543,
+      "sha256": "f2f0e7fae219182cdbdd9eb2362b1908a6e3639bfe3ebe18717cef9dc339923f",
+      "verbatim_pdf_text": "Fig. 2.  Visualization of feature correspondence between prompt tokens and\ninput tokens, where warmer colors indicate higher values.. Vanilla prompt\nlearning mainly forms localized correspondences confined to individual token\nscales. In contrast, GAPrompt++ captures multi-granular geometric cues,\nenabling correspondences to extend across tokens and align with coherent\nstructural components of the 3D shape."
+    },
+    {
+      "id": "f3",
+      "label": "Figure 3",
+      "title": "Gaussian primitives and sampled point clouds",
+      "pdf_page": 3,
+      "bbox_pt": [
+        309,
+        167,
+        567,
+        320
+      ],
+      "file": "assets/paper/f3.png",
+      "width": 904,
+      "height": 536,
+      "sha256": "f1c57a1bfb8eb8109d4a9d379e4936350c6395139cf7839f6b0553946b53821b",
+      "verbatim_pdf_text": "Fig. 3.   Examples from the GSModel60 dataset. Top: rendered Gaussian\nprimitives. Bottom: point clouds sampled from the reconstructed primitives."
+    },
+    {
+      "id": "f4",
+      "label": "Figure 4",
+      "title": "Multi-view stereo reconstructions and point samples",
+      "pdf_page": 3,
+      "bbox_pt": [
+        309,
+        327,
+        567,
+        478
+      ],
+      "file": "assets/paper/f4.png",
+      "width": 904,
+      "height": 529,
+      "sha256": "f60c2d8c04ddf9585da9194770219f861c919d75f402012b26381afc37063414",
+      "verbatim_pdf_text": "Fig. 4.  Examples from the uCO3D80 dataset. Top: MVS-fused dense colored\npoint clouds. Bottom: underlying point clouds sampled for analysis."
+    },
+    {
+      "id": "f5",
+      "label": "Figure 5",
+      "title": "Multi-granular geometry-aware prompting",
+      "pdf_page": 5,
+      "bbox_pt": [
+        45,
+        47,
+        567,
+        327
+      ],
+      "file": "assets/paper/f5.png",
+      "width": 1828,
+      "height": 981,
+      "sha256": "fa6b0b6cc8ac2405895a3e232d5425f3bba36e9c48431e33c8c152a402b1de47",
+      "verbatim_pdf_text": "Frozen                                                                                                                          Pre-trained Block 1\n      Trainable                           Multi-Granular\n      Patch Token                      Geometric Feature                  Prompt\n     Prompt Token                                           Shifted Point Cloud               Fusion                                                                                                       Cross-Attention\n                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              Pre-trained                      Point Shift                                                                                                                                                                                                                                                                                                                        Attention                                                                                                                                                                                                                                         Downstream  Input Point Cloud      Prompter                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Feed-Forward                                                                                                                                                                                                                                                                                   Block                                                                                                                             Token                                            Layer                   M            Head                                        Keypoint Prompt                                                                                            Layer                                                                                                                                                                                                                                                                                                                                                                                                                                                         Self-Attention                      Prompt Propagation                     Keypoint                                                                                                          Embedding\n                    Prompter\n\n\n                                                                                                                                                                                           Spatial Propagation\n                                                                                                                                                                                                                  FPS\n                                                                      &                       Non-linear\n     Input                                                                                                              FPS                                                                               Mapping                                                                                                                                                                                                                                                                                                                                                                                                          Position  Point Cloud  MLP  FPS                                                           MLP   Shifted        &                                                                                                                           Candidate   Top-K                                KNN                                                                                                                          KNN                             MLP FPS                                  MLP                 Propagate    Point Cloud      Input                                                                                                   Candidate                                                                                                                                                             MLP  Prompt                                                                                                                            ReLU\n                                         MLP FPS                                                                                                                                                                                                                                                                                                                                                                                                                                    Prompt                                                          MLP                  Propagate                            Point Cloud         Regions                                                                                                         Selection                                                                                                                                                                Propagate                                                                                                                                       Keypoint\n                                                                                                             Global        Saliency        Prompt                                                                                                     Geometric Feature    Score                                                                                                                      Injection\n\n                   Point Shift Prompter                                         Keypoint Prompter                          Prompt Propagation\n\n\nFig. 5.  The overall pipeline of GAPrompt++. Given an input point cloud, the Point Shift Prompter extracts multi-granular geometric features and performs\nfine-grained point shifts, while the Keypoint Prompter identifies salient local structures and generates instance-specific keypoint prompts. During feature\nextraction, learnable prompt tokens are prepended and fused with multi-granular geometric features and then are processed by the Prompt Propagation, which\ninjects geometric cues across the model hierarchy. Finally, the propagated tokens are passed through the pre-trained backbone to make downstream predictions."
+    },
+    {
+      "id": "f6",
+      "label": "Figure 6",
+      "title": "Attention distributions by granularity",
+      "pdf_page": 12,
+      "bbox_pt": [
+        46,
+        44,
+        567,
+        478
+      ],
+      "file": "assets/paper/f6.png",
+      "width": 1824,
+      "height": 1519,
+      "sha256": "12d5fa1d10820c7b043fab68954b48bdfcfd48e32e0b820438bd36d2529038e0",
+      "verbatim_pdf_text": "Fig. 6.  Visualization of attention distributions induced by our fused multi-granular geometric prompts. Samples are obtained on the ModelNet40 dataset. Warm\ncolors correspond to higher attention scores."
+    },
+    {
+      "id": "f7",
+      "label": "Figure 7",
+      "title": "Sensitivity to hyperparameters",
+      "pdf_page": 13,
+      "bbox_pt": [
+        45,
+        44,
+        567,
+        169
+      ],
+      "file": "assets/paper/f7.png",
+      "width": 1828,
+      "height": 438,
+      "sha256": "57aa0b3e07c83718dacd92ad697836bc56f962c7b674d2b95bc12649699e1033",
+      "verbatim_pdf_text": "(%)\nuCO3D80\nof\nAccuracy\n\n\n            (a) Shift scaling factor                    (b) Keypoint number             (c) Prompt injection  & Fusion ratio          (d) Bottleneck dimension                (e) Prompt token number\n\n\nFig. 7.  Ablation results on hyperparameter settings. The settings highlighted by red dashed lines denote those used in our proposed approach."
+    },
+    {
+      "id": "f8",
+      "label": "Figure 8",
+      "title": "Feature separation on ScanObjectNN",
+      "pdf_page": 14,
+      "bbox_pt": [
+        45,
+        45,
+        567,
+        172
+      ],
+      "file": "assets/paper/f8.png",
+      "width": 1828,
+      "height": 445,
+      "sha256": "92980322e9ef04b784a99eb9adcfca7e4286accec3b8ebf73362caa3b649e293",
+      "verbatim_pdf_text": "Param.: 0.3M Acc: 83.19%    Param.:22.1M Acc: 89.56%     Param.: 1.7M Acc: 88.62%     Param.: 0.7M Acc: 89.42%     Param.: 1.1M Acc: 88.97%     Param.: 0.6M Acc: 89.69%     Param.: 0.6M Acc: 90.63%\n        (a) Linear Probing              (b) Full Fine-tuning                    (c) IDPT                     (d) Point-PEFT                      (e) PPT                          (f) GAPrompt                 (g) GAPrompt++\n\nFig. 8. The t-SNE visualizations of test features on the PB T50 RS split of ScanObjectNN. The embeddings are obtained from the last block of a pre-trained\nPoint-PQAE [39] under different parameter-efficient adaptation strategies."
+    },
+    {
+      "id": "f9",
+      "label": "Figure 9",
+      "title": "Inputs to the downstream head",
+      "pdf_page": 14,
+      "bbox_pt": [
+        45,
+        174,
+        567,
+        279
+      ],
+      "file": "assets/paper/f9.png",
+      "width": 1828,
+      "height": 368,
+      "sha256": "53525aaea5bf442dfbff74feba0c8becb73b0420d38f0f19af28fa4f1f742a93",
+      "verbatim_pdf_text": "Downstream Task Head               Downstream Task Head                Downstream Task Head               Downstream Task Head\n                                                                                                                                                                                                                                            74.49    74.53\n                                  Max Pooling                    Max Pooling   Max Pooling        Max Pooling   Mean Pooling       (%)\n                                                                                                                                                                                                                                   74.00\n         Patch Tokens     Prompts              Patch Tokens     Prompts               Patch Tokens     Prompts            Patch Tokens    Patch Tokens                 73.72                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              uCO3D80\n                                                      …      …          of   [CLS]    …     …                [CLS]    …     …                  [CLS]    …     …                [CLS]\n                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Accuracy\n         Last Transformer Block                  Last Transformer Block                   Last Transformer Block                  Last Transformer Block\n\n                  (a) [CLS]                        (b) [CLS]+Max Patch Token         (c) [CLS]+Max Patch Token+Max Prompt     (d) [CLS]+Max&Mean Patch Token\n\nFig. 9.  Ablation study analyzing the impact of different feature inputs fed into the downstream head and their contribution to performance."
+    },
+    {
+      "id": "t1",
+      "label": "Table I",
+      "title": "Dataset acquisition and coverage",
+      "pdf_page": 3,
+      "bbox_pt": [
+        309,
+        54,
+        567,
+        162
+      ],
+      "file": "assets/paper/t1.png",
+      "width": 904,
+      "height": 378,
+      "sha256": "8469c5df79c921f7f97374a7282271ed46ad865fff1489e4d9710dc349a03539",
+      "verbatim_pdf_text": "TABLE I\nCOMPARISONS OF OUR PROPOSED TWO CHALLENGING DATASETS WITH\n                    EXISTING BENCHMARKS.\n\n\nDataset       Sample  Category  Real World  Reconstruction     Data Source\n\nShapeNet55     16,880     55              -                   -     CAD Model Sampling\nModelNet40    12,311     40              -                   -     CAD Model Sampling\nShapeNetPart   15,008     16              -                   -     CAD Model Sampling\nScanObjectNN  14,298     15     ✓                  -       RGB-D Scene Scan\nGSModel60     13,847     60     ✓       ✓      3D Gaussian Splatting\nuCO3D80      20,464     80     ✓       ✓          Multi-View Stereo"
+    },
+    {
+      "id": "t2",
+      "label": "Table II",
+      "title": "Classification with and without voting",
+      "pdf_page": 8,
+      "bbox_pt": [
+        45,
+        54,
+        567,
+        389
+      ],
+      "file": "assets/paper/t2.png",
+      "width": 1828,
+      "height": 1173,
+      "sha256": "8ac95869bd5bb029b3fa5261ca7b91c2984c146c263bf60ce7daae8e7a641e7a",
+      "verbatim_pdf_text": "TABLE II\nCOMPARISON WITH TRADITIONAL SUPERVISED LEARNING METHODS AND SELF-SUPERVISED REPRESENTATION LEARNING METHODS ON FOUR POINT\n                    CLOUD CLASSIFICATION DATASETS. THE † DENOTES RESULTS WITH A VOTING STRATEGY [67].\n\n\n                                                     ScanObjectNN\nMethod            Publication   Param.(M) ↓                                      ModelNet40  GSModel60  uCO3D80\n                                   OBJ BG  OBJ ONLY  PB T50 RS\n\n                                                  Traditional Supervised Learning Only\n\nPointNet [21]      CVPR 17          3.5          73.3         79.2           68.0           89.2          78.86        53.76\nPointNet++ [22]    NeurIPS 17         1.5          82.3         84.3           77.9           90.7          86.35        59.60\nDGCNN [23]      TOG 19          1.8          82.8         86.2           78.1           92.9          89.33        56.92\nPointNeXt [24]     NeurIPS 22         1.4          87.1         88.6           87.7           94.0          90.32        65.57\nPointMLP [68]      ICLR 22         13.2          88.5         89.3           85.4           94.5          90.62        73.63\nRepSurf [69]      CVPR 22          1.5          86.1         86.5           84.3           94.4          89.51        69.32\nPointVector [70]    CVPR 23          1.6          86.8         87.8           87.8           93.0          89.77        68.94\nX-3D [71]        CVPR 24          5.4          87.7         88.4           90.7           93.4          89.56        70.65\nMAP [72]        CVPR 25         19.3          92.8         92.3           92.0           93.5          89.29        71.44\n\n                                       Self-Supervised Representation Learning (Full Fine-Tuning)\n\nPoint-BERT [4]    CVPR 22         22.1         87.43        88.12         83.07          92.7          90.39        72.46\nPoint-MAE [73]    ECCV 22         22.1         90.02        88.29         85.18          93.2          90.54        72.73\nPoint-M2AE [5]    NeurIPS 22        15.3         91.22        88.81         86.43          93.4          91.05        73.93\nReCon [31]       ICML 23         43.6         94.15        93.12         89.73          93.9          90.48        71.26\nPointGPT-L [40]    NeurIPS 23       360.5        97.20        96.60         93.40          94.1          85.75        65.69\nPoint-FEMAE [6]    AAAI 24         27.4         95.18        93.29         90.22          94.0          90.46        73.11\nReCon++† [32]    ECCV 24        657.2        98.80        97.59         95.52          94.8          86.72        67.63\nPoint-PQAE [39]    ICCV 25         22.1         95.01        93.63         89.56          94.0          91.22        74.85\n\n                               Self-Supervised Representation Learning (Parameter-Efficient Fine-Tuning)\n\nGAPrompt [15]     ICML 25          2.0         98.97        96.73         94.31          96.2          91.20        75.30\nGAPrompt++       This Paper         1.9         98.97        96.90         95.07          96.4          91.61        76.47\nGAPrompt++†      This Paper         1.9         99.31        97.07         95.14          97.1          92.55        78.06"
+    },
+    {
+      "id": "t3",
+      "label": "Table III",
+      "title": "Comparison within each pretrained backbone",
+      "pdf_page": 9,
+      "bbox_pt": [
+        45,
+        54,
+        567,
+        508
+      ],
+      "file": "assets/paper/t3.png",
+      "width": 1828,
+      "height": 1589,
+      "sha256": "e5eeb3f580d54d0d1ba821938c5578fa1078712c314a58073a44bb50e1d2d415",
+      "verbatim_pdf_text": "TABLE III\nCOMPARISON WITH 3D-SPECIFIC PARAMETER-EFFICIENT FINE-TUNING METHODS ON POINT CLOUD CLASSIFICATION TASKS ACROSS DIVERSE BACKBONES.\n     OVERALL ACCURACY (%) IS REPORTED WITHOUT VOTING. THE BLUE SUBSCRIPTS DENOTE CHANGES COMPARED TO FULL FINE-TUNING.\n\n\n                                                                        ScanObjectNN\n      Method           Publication   Param.(M) ↓  FLOPs(G) ↓                                        ModelNet40   GSModel60   uCO3D80\n                                                  OBJ BG   OBJ ONLY  PB T50 RS\n\n        Full Fine-Tuning           -            360.5           67.7          97.20         96.60         93.40          94.1          85.75         65.69\n\n                                                     Reparameterization-based Parameter-Efficient Fine-Tuning\n\n      PointLoRA [50]   CVPR 25          2.8           114.5         98.28         96.04         93.11          94.3          84.14         64.32\n     MoST [51]       CVPR 25          8.0            76.2          97.93         98.28         97.50          96.2          83.88         65.04\n    [40]                                                     Adapter-based Parameter-Efficient Fine-Tuning\n\n     DAPT [14]       CVPR 24          4.2            71.6          98.11         96.21         93.02          94.2          85.14         66.94\n      PointGST [52]     TPAMI 25         2.4            68.0          98.97         97.59         94.83          94.8          85.45         67.76\n\n                                                        Prompt-based Parameter-Efficient Fine-Tuning         PointGPT-L\n      IDPT [13]        ICCV 23         10.0            75.2          98.11         96.04         92.99          93.4          84.83         66.30\n       Point-PEFT [55]    AAAI 24          3.1            73.2          97.76         96.21         93.11          93.9          85.09         67.54\n      PPT [56]       MM 25           5.6           140.7         97.76         96.04         94.10          93.6          84.78         66.88\n      GAPrompt [15]    ICML 25          2.0            71.8          98.97         96.73         94.31          96.2          85.45         67.31\n     GAPrompt++      This Paper        1.999%↓        71.65.8%↑     98.971.77↑     96.900.30↑     95.071.67↑       96.42.3↑       86.941.19↑     69.784.09↑\n\n        Full Fine-Tuning           -             27.4             4.8          95.18         93.29         90.22          94.0          90.46         73.11\n\n                                                     Reparameterization-based Parameter-Efficient Fine-Tuning\n\n      PointLoRA [50]   CVPR 25          0.8             8.7          94.49         92.60         88.97          93.4          90.34         73.67\n     MoST [51]       CVPR 25          2.3             6.0          94.84         93.12         89.69          93.7          90.64         73.71\n   [6]\n                                                         Adapter-based Parameter-Efficient Fine-Tuning\n\n     DAPT [14]       CVPR 24          1.1             5.0          93.98         92.25         88.51          93.2          90.77         71.56\n      PointGST [52]     TPAMI 25         0.6             4.8          94.66         92.94         90.22          93.8          90.95         74.96\n\n                                                        Prompt-based Parameter-Efficient Fine-Tuning          Point-FEMAE\n      IDPT [13]        ICCV 23          1.7             7.2          92.94         90.88         88.38          93.4          88.95         73.50\n       Point-PEFT [55]    AAAI 24          0.7             7.0          94.32         92.94         89.35          94.3          90.13         74.24\n      PPT [56]       MM 25           1.1            10.8          94.49         93.12         90.08          93.7          89.24         74.01\n      GAPrompt [15]    ICML 25          0.6             5.0          95.53         93.63         90.67          94.5          90.70         75.30\n     GAPrompt++      This Paper        0.698%↓         5.04.2%↑      95.700.52↑     94.491.20↑     90.770.55↑       94.60.6↑       91.280.82↑     76.473.36↑\n\n        Full Fine-Tuning           -             22.1             4.8          95.01         93.63         89.56          94.0          91.22         73.54\n\n                                                     Reparameterization-based Parameter-Efficient Fine-Tuning\n\n      PointLoRA [50]   CVPR 25          0.8             8.7          93.98         93.12         88.93          93.4          90.89         72.48\n    [39]  MoST [51]       CVPR 25          2.3             6.0          94.49         93.29         89.35          94.1          91.02         73.96\n                                                         Adapter-based Parameter-Efficient Fine-Tuning\n\n     DAPT [14]       CVPR 24          1.1             5.0          93.46         92.25         87.43          93.1          90.34         73.74\n      PointGST [52]     TPAMI 25         0.6             4.8          95.18         93.12         89.14          94.2          90.71         74.00\n\n                                                        Prompt-based Parameter-Efficient Fine-Tuning         Point-PQAE\n      IDPT [13]        ICCV 23          1.7             7.2          93.80         93.29         88.62          93.3          90.49         73.89\n       Point-PEFT [55]    AAAI 24          0.7             7.0          94.49         93.80         89.42          94.1          90.05         73.69\n      PPT [56]       MM 25           1.1            10.8          94.32         93.46         88.97          93.2          89.85         73.74\n      GAPrompt [15]    ICML 25          0.6             5.0          95.01         94.15         89.69          94.3          91.20         73.95\n     GAPrompt++      This Paper        0.697%↓         5.04.2%↑      95.350.34↑     94.661.03↑     90.631.07↑       94.60.6↑       91.610.39↑     74.530.99↑"
+    },
+    {
+      "id": "t4",
+      "label": "Table IV",
+      "title": "Transfer from image and language encoders",
+      "pdf_page": 10,
+      "bbox_pt": [
+        45,
+        54,
+        304,
+        269
+      ],
+      "file": "assets/paper/t4.png",
+      "width": 907,
+      "height": 753,
+      "sha256": "71c4e848ce78372125c628cba8f33f1f0b01625194cdff8a99f8547a90af3a4c",
+      "verbatim_pdf_text": "TABLE IV\n  PARAMETER-EFFICIENT ADAPTATION OF MULTI-MODAL PRE-TRAINED\n       MODELS ON POINT CLOUD CLASSIFICATION DATASETS.\n\n\nMethod           Modality  Param.(M) ↓ModelNet40   GSModel60    uCO3D80\n\nPoint-BERT [4]      3D          22.1          92.7          90.39          72.46\nPoint-MAE [73]     3D          22.1          93.2          90.54          72.73\nPoint-M2AE [5]     3D          15.3          93.4          91.05          73.93\nPointCLIP [77]     Text+2D      155.1         90.0          86.42          69.20\nCG3D [78]        Text+2D      164.0         93.4          87.75          69.89\nACT [30]         2D+3D        22.1          93.5          90.88          72.47\nReCon [31]      Text+2D+3D     43.6          93.9          90.48          71.26\n\nDINOv3           2D          86.3          92.0          86.49          68.42\n\nw.IDPT [13]        2D           4.6          89.5          84.87          66.33\nw.Point-PEFT [55]    2D           2.6          90.9          86.21          67.82\nw.PPT [56]         2D           3.4          90.2          85.49          66.74\nw.GAPrompt [15]    2D           2.0          91.7          87.35          68.96\nw.GAPrompt++     2D         1.998%↓     93.81.8↑      89.563.07↑     71.953.53↑\n\nCLIP-Lang [33]       Text         85.9          92.2          87.83          68.50\n\nw.IDPT [13]           Text          4.6          90.8          85.60          63.34\nw.Point-PEFT [55]     Text          2.6          92.5          88.51          68.15\nw.PPT [56]            Text          3.4          91.3          85.76          65.82\nw.GAPrompt [15]      Text          2.0          93.2          89.96          71.24\nw.GAPrompt++       Text         1.998%↓     96.24.0↑      91.633.80↑     77.549.04↑"
+    },
+    {
+      "id": "t5",
+      "label": "Table V",
+      "title": "Object part segmentation",
+      "pdf_page": 10,
+      "bbox_pt": [
+        309,
+        54,
+        567,
+        485
+      ],
+      "file": "assets/paper/t5.png",
+      "width": 904,
+      "height": 1509,
+      "sha256": "dd19d45c621fe0a771e6b2823762043f92b871063898c9ce11f9f3b0065600b2",
+      "verbatim_pdf_text": "TABLE V\n  COMPARISON WITH RECENT PARAMETER-EFFICIENT FINE-TUNING\nMETHODS ON OBJECT PART SEGMENTATION BENCHMARKS. ∗DENOTES\n   RESULTS REPRODUCED USING THE OFFICIAL IMPLEMENTATION.\n\n\n     Methods          Publication   Param.(M)  mIoUC(%)  mIoUI(%)\n\n      Full Fine-Tuning           -           27.06         84.52         86.1\n\n                         Reparameterization-based Methods\n\n     PointLoRA [50]   CVPR 25        5.63         83.98         85.4\n    MoST [51]       CVPR 25        5.81         84.42         86.0\n [31]                           Adapter-based Methods\n    DAPT [14]      CVPR 24        5.65         83.87         85.7\n     PointGST [52]     TPAMI 25       5.59         83.98         85.8 ReCon                             Prompt-based Methods\n\n    IDPT [13]        ICCV 23        5.69         83.66         85.7\n     Point-PEFT [55]    AAAI 24        5.62         83.10         85.1\n     PPT∗[56]      MM 25         5.62         83.45         85.5\n    GAPrompt [15]    ICML 25        5.60         83.42         85.6\n    GAPrompt++      This Paper       5.51         83.61         85.9\n\n      Full Fine-Tuning           -           27.06         84.91         86.3\n\n                         Reparameterization-based Methods\n\n     PointLoRA [50]   CVPR 25        5.63         83.69         85.6\n[6]  MoST [51]       CVPR 25        5.81         83.74         85.8\n                             Adapter-based Methods\n\n    DAPT [14]       CVPR 24        5.65         83.76         85.7\n     PointGST [52]     TPAMI 25       5.59         84.04         86.0\n\n                             Prompt-based Methods Point-FEMAE\n    IDPT [13]        ICCV 23        5.69         83.75         85.8\n     Point-PEFT [55]    AAAI 24        5.62         83.25         85.5\n    PPT [56]       MM 25         5.62         83.64         85.6\n    GAPrompt [15]    ICML 25        5.60         83.84         85.7\n    GAPrompt++      This Paper       5.51         84.09         86.1\n\n      Full Fine-Tuning           -           27.06         84.57         86.1\n\n                         Reparameterization-based Methods\n\n     PointLoRA [50]   CVPR 25        5.63         83.34         85.5\n [39]  MoST [51]       CVPR 25        5.81         83.50         85.7\n                             Adapter-based Methods\n\n    DAPT [14]       CVPR 24        5.65         83.82         85.6\n     PointGST [52]     TPAMI 25       5.59         83.57         85.7\n\n                             Prompt-based Methods Point-PQAE\n    IDPT [13]        ICCV 23        5.69         83.44         85.5\n     Point-PEFT [55]    AAAI 24        5.62         83.20         85.3\n    PPT [56]       MM 25         5.62         83.51         85.5\n    GAPrompt [15]    ICML 25        5.60         83.45         85.5\n    GAPrompt++      This Paper       5.51         83.69         85.8"
+    },
+    {
+      "id": "t6",
+      "label": "Table VI",
+      "title": "Large-scale scene semantic segmentation",
+      "pdf_page": 11,
+      "bbox_pt": [
+        45,
+        54,
+        567,
+        277
+      ],
+      "file": "assets/paper/t6.png",
+      "width": 1828,
+      "height": 781,
+      "sha256": "84c356d21a4229a8c83e67ee331f21e0232fbee8ad64ba6ce605008502293202",
+      "verbatim_pdf_text": "TABLE VI\nCOMPARISON WITH RECENT PARAMETER-EFFICIENT FINE-TUNING METHODS ON LARGE-SCALE SCENE SEMANTIC SEGMENTATION BENCHMARKS. RESULTS\n                      ARE REPORTED ON S3DIS AREA-5, ScanNet VALIDATION SET, AND NuScenes VALIDATION SET.\n\n                                                      S3DIS Area-5               ScanNet Val               NuScenes Val\n  Method                    Publication   Param.(M) ↓\n                                            mIoU↑  mAcc↑   allAcc↑  mIoU↑  mAcc↑   allAcc↑  mIoU↑  mAcc↑   allAcc↑\n\n  Point Transformer v3 [81]   CVPR 24        124.8        73.4      78.9      91.7      77.6      85.0      92.0      80.4      87.2      94.7\n  Sonata (f.t.) [82]         CVPR 25        124.8        76.0      81.6      93.0      79.4      86.1      92.5      81.7      87.9      95.0\n  Concerto (f.t.) [83]         NeurIPS 25       124.8        77.4      85.0      93.2      80.7      87.4      93.1      82.0      88.1      94.6\n  Utonia (f.t.) [84]          ICML 26        157.7        78.1      86.8      93.4      81.1      89.1      93.3      82.2      88.3      94.8\n\n  Concerto (lin.) [83]        NeurIPS 25         0.2         73.5      81.3      90.9      77.3      86.6      91.7      74.2      83.2      93.3\n  w.PointLoRA [50]        CVPR 25          1.9         75.2      82.4      90.1      79.5      87.0      92.2      76.1      84.2      93.3\n  w.PointGST [52]          TPAMI 25         1.1         76.1      83.1      91.9      80.2      88.0      92.8      76.3      84.6      93.5\n  w.GEM [54]              NeurIPS 25         1.8         76.2      83.2      91.6      80.3      88.1      93.0      77.6      85.7      93.7\n  w.GAPrompt [15]         ICML 25          1.0         75.8      82.7      91.3      79.9      87.6      92.7      77.2      85.1      93.4\n  w.GAPrompt++             This Paper         1.0         76.5      83.3      92.3      80.5      88.3      93.1      78.6      86.7      94.3\n\n  Utonia (lin.) [84]         ICML 26          0.2         74.7      81.2      91.5      77.7      87.0      91.9      75.5      84.8      93.7\n  w.PointLoRA [50]        CVPR 25          2.1         76.3      83.3      92.1      79.8      87.9      92.6      78.5      86.0      93.6\n  w.PointGST [52]          TPAMI 25         1.2         76.5      83.6      92.2      80.4      88.3      92.9      77.9      86.3      93.8\n  w.GEM [54]              NeurIPS 25         1.9         77.0      83.9      92.6      80.3      88.2      92.8      78.8      87.1      94.2\n  w.GAPrompt [15]         ICML 25          1.0         77.2      83.9      92.7      79.9      88.0      92.7      78.4      86.6      94.1\n  w.GAPrompt++             This Paper         1.0         78.0      84.4      92.8      80.6      88.6      93.1      80.0      87.7      94.7"
+    },
+    {
+      "id": "t7",
+      "label": "Table VII",
+      "title": "General-purpose PEFT baselines",
+      "pdf_page": 11,
+      "bbox_pt": [
+        309,
+        278,
+        567,
+        482
+      ],
+      "file": "assets/paper/t7.png",
+      "width": 904,
+      "height": 714,
+      "sha256": "89caabf5e2bfc75b390246355dfd923923ebe719a7a995a9c08c73f1c1a133d9",
+      "verbatim_pdf_text": "TABLE VII\nCOMPARISONS OF PEFT METHODS FROM NLP AND 2D VISION ON THE\n            HARDEST VARIANT OF SCANOBJECTNN.\n\n\n Method              Domain   Param.(M)↓   ScanObjectNN   uCO3D80\n\n Point-PQAE [39]                 -           22.1            89.56          73.54\n w.Linear Probing                 -            0.3            83.19          63.78\n\n w.Adapter [10]         NLP          0.9            87.14          69.45\n w.Prefix Tuning [8]      NLP          0.7            85.59          67.22\n w.BitFit [85]           NLP          0.3            84.91          67.83\n w.LoRA [86]          NLP          0.9            86.11          68.34\n w.DePT [47]           NLP          0.3            84.05          67.42\n w.FourierFT [87]        NLP          0.3            83.70          66.51\n\n w.VPT [12]            2D           0.4            85.93          67.25\n w.AdapterFormer [48]     2D           0.9            87.47          69.80\n w.BI-AdaptFormer [49]    2D           0.4            87.65          69.72\n w.SSF [88]            2D           0.4            86.62          68.39\n w.SCT [89]            2D           0.3            85.59          67.33\n w.InsVP [9]            2D           1.3            87.47          68.97\n w.VFPT [90]           2D           0.4            86.28          67.45\n\n w.GAPrompt [15]        3D           0.6            89.70          73.95\n w.GAPrompt++         3D           0.6            90.63          74.53"
+    },
+    {
+      "id": "t8",
+      "label": "Table VIII",
+      "title": "Component ablation",
+      "pdf_page": 12,
+      "bbox_pt": [
+        309,
+        482,
+        567,
+        581
+      ],
+      "file": "assets/paper/t8.png",
+      "width": 904,
+      "height": 347,
+      "sha256": "730e39a07be9bbc99347487116ff66378130a04aa1c8eaf765e5fa6f7fbd6966",
+      "verbatim_pdf_text": "TABLE VIII\n       THE EFFECT OF COMPONENTS IN OUR GAPROMPT++.\n\n\nPoint Shift Prompter Keypoint Prompter Prompt Propagation ScanObjectNN uCO3D80\n\n         Linear Probing of Point-PQAE [39] (Baseline)              83.19       63.78\n    ✓                          -                          -               86.55       65.21\n             -         ✓                         -               85.83       66.42\n             -                           -         ✓              87.96       70.65\n    ✓         ✓                         -               88.62       69.85\n    ✓         ✓        ✓              90.63       74.53"
+    },
+    {
+      "id": "t9",
+      "label": "Table IX",
+      "title": "Conference and journal architectures under matched settings",
+      "pdf_page": 13,
+      "bbox_pt": [
+        45,
+        172,
+        567,
+        309
+      ],
+      "file": "assets/paper/t9.png",
+      "width": 1828,
+      "height": 480,
+      "sha256": "e08ca1ecd2921c9255c001e10b937b2577939aecd84b423946d1a1f376370ac5",
+      "verbatim_pdf_text": "TABLE IX\nCOMPARISON BETWEEN THE CONFERENCE-VERSION ARCHITECTURE AND THE PROPOSED TPAMI EXTENSION. THE BLUE SUBSCRIPTS DENOTE THE\n                 PERFORMANCE IMPROVEMENTS OVER THE CORRESPONDING CONFERENCE-VERSION COUNTERPARTS.\n\n Version     Point Prompt    Keypoint Prompter    Point Shift Prompter   Prompt Propagation   ScanObjectNN   ModelNet40   GSModel60   uCO3D80\n\nConference    ✓                         -                               -                                -                  84.91            92.2          87.24         65.39\nThis Paper              -         ✓                              -                                -                  85.830.92↑       92.70.5↑      88.150.91↑    66.421.03↑\n\nConference              -                          -                  single-granular                       -                  85.72            92.2          88.02         64.89\nThis Paper              -                          -                  multi-granular                       -                  86.550.83↑       92.80.6↑      89.271.25↑    65.210.32↑\n\nConference              -                          -                               -                   single-granular           86.53            92.6          89.56         68.93\nThis Paper              -                          -                               -                   multi-granular            87.961.43↑       93.20.6↑      90.330.77↑    70.651.72↑\nConference    ✓                         -                  single-granular            single-granular           89.69            94.3          91.20         73.95\nThis Paper              -         ✓                  multi-granular            multi-granular            90.630.94↑       94.60.3↑      91.610.41↑    74.530.58↑"
+    },
+    {
+      "id": "t10",
+      "label": "Table X",
+      "title": "Layer depth and granularity schedule",
+      "pdf_page": 14,
+      "bbox_pt": [
+        45,
+        285,
+        304,
+        388
+      ],
+      "file": "assets/paper/t10.png",
+      "width": 907,
+      "height": 361,
+      "sha256": "3d7c768c2388afc27b6e8e51149b249bf45db428a4a8855b1cb0f82f746741da",
+      "verbatim_pdf_text": "TABLE X\nABLATION ON INSERTION LAYERS AND GRANULARITY SCHEDULE OF THE\n          MULTI-GRANULAR PROMPT FUSION STRATEGY.\n\n   Insertion Layers ScanObjectNN uCO3D80   Granularities G ScanObjectNN uCO3D80\n\n     1→4           90.22       73.98             (4, 1)           89.67       73.59\n     1→6           90.63       74.53           (4, 2, 1)         90.45       74.49\n     1→8           90.43       74.36           (8, 4, 1)         90.63       74.53\n     6→12           89.95       73.87          (16, 8, 2)         90.24       74.08\n     1→12           90.51       74.28        (16, 8, 4, 2)        89.22       73.21"
+    },
+    {
+      "id": "t11",
+      "label": "Table XI",
+      "title": "Parameters, FLOPs, latency and memory",
+      "pdf_page": 15,
+      "bbox_pt": [
+        45,
+        54,
+        304,
+        245
+      ],
+      "file": "assets/paper/t11.png",
+      "width": 907,
+      "height": 669,
+      "sha256": "f9084c81019fd5e8a346bbabfc5823042c644b3af5da5291209f19afc25ee92e",
+      "verbatim_pdf_text": "TABLE XI\nEFFICIENCY COMPARISON ACROSS METHODS ON TRAINABLE PARAMETERS,\n     COMPUTATIONAL COST, LATENCY, AND MEMORY FOOTPRINTS.\n\n  Methods          Param.(M)  FLOPs(G)   Latency(ms)  Memory(GB)\n\n  Point-PQAE [39]        22.1           4.8           7.20            17.2\n\n  w.IDPT [13]              1.7           7.2           7.62            19.9\n  w.Point-PEFT [55]       0.7           7.0          10.33           19.8\n  w.PPT [56]               1.1          10.8         17.85           21.3\n  w.PointGST [52]         0.6           4.8           7.94            17.7\n  w.PointLoRA [50]        0.8           8.7          15.09           19.4\n  w.GAPrompt [15]        0.6           5.0           8.15            17.8\n  w.GAPrompt++          0.6           5.0           8.32            17.5\n\n  Utonia [84]            157.7         50.2         211.15           14.1\n\n  w.PointLoRA [50]        2.1          55.4         487.91           15.2\n  w.PointGST [52]         1.2          52.6        1173.45          14.4\n  w.GEM [54]              1.9          53.4         291.79           14.6\n  w.GAPrompt [15]        1.0          51.1         257.85           14.2\n  w.GAPrompt++          1.0          51.3         264.97           14.2"
+    },
+    {
+      "id": "t12",
+      "label": "Table XII",
+      "title": "Outdoor 3D detection on nuScenes",
+      "pdf_page": 15,
+      "bbox_pt": [
+        309,
+        54,
+        567,
+        231
+      ],
+      "file": "assets/paper/t12.png",
+      "width": 904,
+      "height": 620,
+      "sha256": "36cda90642b27d4198fe3a3e73078294b0d32560dc95b1d80056febe36d71978",
+      "verbatim_pdf_text": "TABLE XII\nEXPERIMENTS ON 3D OBJECT DETECTION ON THE NuScenes BENCHMARK\n             FOR AUTONOMOUS DRIVING SCENARIOS.\n\n       Methods           Publication   Param.(M)  mAP   NDS\n\n         Full Fine-Tuning            -            151.7       67.0     71.5\n    [92]                   Reparameterization-based Methods\n       PointLoRA [50]    CVPR 25         17.6        64.4     66.0\n      MoST [51]       CVPR 25         17.2        64.8     66.5\n\n                            Adapter-based Methods\n\n      DAPT [14]       CVPR 24         16.8        64.5     67.8           [84]+FCAF3D   PointGST [52]     TPAMI 25        16.1        65.1     68.5\n      Utonia    Point-PEFT [55]     Prompt-basedAAAI 24     Methods17.7        64.3     67.4\n       PPT [56]       MM 25          19.0        63.1     66.5\n       GAPrompt [15]     ICML 25         15.5        64.9     68.2\n      GAPrompt++       This Paper        15.5        66.8     70.6"
+    },
+    {
+      "id": "t13",
+      "label": "Table XIII",
+      "title": "Training settings for objects and scenes",
+      "pdf_page": 15,
+      "bbox_pt": [
+        309,
+        232,
+        567,
+        441
+      ],
+      "file": "assets/paper/t13.png",
+      "width": 904,
+      "height": 732,
+      "sha256": "c37d34aba9363713190c1f2728619b632a9d4e19305cb401ebd25e60967a8323",
+      "verbatim_pdf_text": "TABLE XIII\n   TRAINING DETAILS OF DOWNSTREAM ADAPTATION DATASETS.\n                                 (a) Object-level datasets.\n\nDataset        ScanObjectNN   ModelNet40   ShapeNetPart  GSModel60  uCO3D80\n\nOptimizer       AdamW     AdamW     AdamW     AdamW    AdamW\nLearning rate        0.0005         0.0005         0.0002         0.0005       0.0005\nWeight decay          0.05            0.05           0.05           0.05         0.05\nScheduler             cosine          cosine          cosine          cosine        cosine\nTraining epoch       400           400          400          400         400\nWarmup epoch        10            10           10           10          10\nBatch size            32            32           32           32          32\nPoint number        2048          1024         2048         2048        2048\nPatch number         128           64           128          128         128\nPatch size            32            32           32           32          32\n\n                               (b) Scene-level datasets.\n\n   Dataset          S3DIS       ScanNet     NuScenes Seg.   NuScenes Det.\n\n   Optimizer      AdamW     AdamW      AdamW      AdamW\n   Learning rate        0.002          0.002           0.002           0.0005\n   Weight decay        0.02           0.02             0.02            0.0001\n    Scheduler           cosine          cosine           cosine            cosine\n    Training epoch      100          100            100             24\n   Warmup epoch       2            2              2              1\n   Batch size           4            4              4              4\n   Voxel size         0.01m        0.01m         0.01m         0.075m\n    Patch size          1024         1024           1024           1024"
+    }
+  ]
+}

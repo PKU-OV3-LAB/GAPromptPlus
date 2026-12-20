@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>GAPrompt++: Multi-Granular Geometry-Aware Point Cloud Prompt for 3D Vision Model | IEEE TPAMI 2026</title><meta content="We introduce a Point Shift Prompter that extracts multi-granular geometric features across different scales, enabling instance-specific geometric adjustments during adaptation." name="description"/><meta content="multi-granular point cloud prompting, 3D Gaussian Splatting point clouds, multi-view stereo benchmarks, parameter-efficient fine-tuning, cross-modal transfer, 3D segmentation" name="keywords"/><link href="https://pku-ov3-lab.github.io/GAPromptPlus/" rel="canonical"/><meta content="index,follow,max-image-preview:large" name="robots"/><meta content="GAPrompt++: Multi-Granular Geometry-Aware Point Cloud Prompt for 3D Vision Model" property="og:title"/><meta content="article" property="og:type"/><meta content="We introduce a Point Shift Prompter that extracts multi-granular geometric features across different scales, enabling instance-specific geometric adjustments during adaptation." property="og:description"/><meta content="https://pku-ov3-lab.github.io/GAPromptPlus/" property="og:url"/><meta content="https://pku-ov3-lab.github.io/GAPromptPlus/assets/paper/f2.png" property="og:image"/><meta content="summary_large_image" name="twitter:card"/><link href="assets/site.css" rel="stylesheet"/><link href="paper.json" rel="alternate" title="Paper metadata" type="application/json"/><link href="citation.bib" rel="alternate" title="BibTeX" type="application/x-bibtex"/><link href="llms.txt" rel="alternate" title="Research summary" type="text/plain"/><script defer="" src="assets/site.js"></script><meta content="GAPrompt++: Multi-Granular Geometry-Aware Point Cloud Prompt for 3D Vision Model" name="citation_title"/><meta content="Zixiang Ai" name="citation_author"/><meta content="Zhenyu Cui" name="citation_author"/><meta content="Yufei Guo" name="citation_author"/><meta content="Wenwen Qiang" name="citation_author"/><meta content="Lei Chen" name="citation_author"/><meta content="Jiwen Lu" name="citation_author"/><meta content="Jiahuan Zhou" name="citation_author"/><meta content="2026" name="citation_publication_date"/><meta content="48" name="citation_volume"/><meta content="17707" name="citation_firstpage"/><meta content="17724" name="citation_lastpage"/><meta content="https://pku-ov3-lab.github.io/GAPromptPlus/paper.pdf" name="citation_pdf_url"/><meta content="2609.19716" name="citation_arxiv_id"/><meta content="IEEE Transactions on Pattern Analysis and Machine Intelligence" name="citation_journal_title"/><meta content="10.1109/TPAMI.2026.3729984" name="citation_doi"/><meta content="12" name="citation_issue"/><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "url": "https://pku-ov3-lab.github.io/GAPromptPlus/",
+      "name": "GAPrompt++: Multi-Granular Geometry-Aware Point Cloud Prompt for 3D Vision Model",
+      "mainEntity": {
+        "@id": "https://doi.org/10.1109/TPAMI.2026.3729984#article"
+      }
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "name": "GAPrompt++: Multi-Granular Geometry-Aware Point Cloud Prompt for 3D Vision Model",
+      "url": "https://doi.org/10.1109/TPAMI.2026.3729984",
+      "identifier": "10.1109/TPAMI.2026.3729984",
+      "author": [
+        {
+          "@type": "Person",
+          "name": "Zixiang Ai"
+        },
+        {
+          "@type": "Person",
+          "name": "Zhenyu Cui"
+        },
+        {
+          "@type": "Person",
+          "name": "Yufei Guo"
+        },
+        {
+          "@type": "Person",
+          "name": "Wenwen Qiang"
+        },
+        {
+          "@type": "Person",
+          "name": "Lei Chen"
+        },
+        {
+          "@type": "Person",
+          "name": "Jiwen Lu"
+        },
+        {
+          "@type": "Person",
+          "name": "Jiahuan Zhou"
+        }
+      ],
+      "abstract": "Pre-trained 3D vision models have substantially advanced point cloud analysis, yet adapting them to downstream tasks via full fine-tuning is computationally expensive and storage-intensive. Parameter-Efficient Fine-Tuning (PEFT) offers a promising alternative by reducing both adaptation cost and storage burden. However, existing prompting-based approaches ignore the intrinsic geometric structures of point clouds, thereby limiting their adaptation capability. This limitation stems from their inability to encode both fine-grained geometric cues and coarse-grained structural semantics, as well as failing to propagate such information effectively through the model hierarchy. To address these challenges, we propose GAPrompt++, a multi-granular geometry-aware prompting method that provides richer geometric guidance for efficient 3D task adaptation. Specifically, we introduce a Point Shift Prompter that extracts multi-granular geometric features across different scales, enabling instance-specific geometric adjustments during adaptation. Next, a Keypoint Prompter adaptively generates point-level prompts to highlight local geometric saliency and fine-grained structural details. Furthermore, a Prompt Propagation mechanism injects these multi-granular geometric cues throughout the feature extraction hierarchy, strengthening the ability to capture essential geometric characteristics. Extensive experiments show that GAPrompt++ achieves state-of-the-art performance among prompting-based PEFT methods and even surpasses full fine-tuning across diverse benchmarks, while requiring less than 2% trainable parameters. In addition, to address the saturation of existing evaluation datasets, we construct two more challenging benchmarks derived from 3D Gaussian Splatting and Multi-View Stereo reconstruction, offering diverse and realistic point cloud scenarios to promote future research.",
+      "sameAs": [
+        "https://arxiv.org/abs/2609.19716"
+      ],
+      "pageStart": "17707",
+      "pageEnd": "17724",
+      "isPartOf": {
+        "@type": "PublicationVolume",
+        "volumeNumber": "48",
+        "name": "IEEE Transactions on Pattern Analysis and Machine Intelligence"
+      },
+      "datePublished": "2026",
+      "@id": "https://doi.org/10.1109/TPAMI.2026.3729984#article"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "GAPrompt++",
+      "codeRepository": "https://github.com/PKU-OV3-LAB/GAPromptPlus"
+    }
+  ]
+}
+</script></head><body class="plus"><a class="skip" href="#main">Skip to content</a><header><a class="lab" href="index.html">OV<sup>3</sup> Lab</a><nav><a href="index.html#method">Method</a> <a href="index.html#results">Results</a> <a href="evidence.html">Paper figures</a> <a href="index.html#citation">BibTeX</a></nav></header><main id="main"><section class="hero"><p class="venue">IEEE TPAMI 2026</p><h1>GAPrompt++: Multi-Granular Geometry-Aware Point Cloud Prompt for 3D Vision Model</h1><p class="authors">Zixiang Ai<sup>*</sup> · Zhenyu Cui<sup>*</sup> · Yufei Guo<sup>*</sup> · Wenwen Qiang · Lei Chen · Jiwen Lu · Jiahuan Zhou</p><p class="aff">* Equal contribution</p><nav class="links"><a href="https://doi.org/10.1109/TPAMI.2026.3729984">Paper ↗</a> <a href="https://github.com/PKU-OV3-LAB/GAPromptPlus">Code ↗</a> <a href="https://arxiv.org/abs/2609.19716">arXiv ↗</a> <a href="#resources">Resources</a> <a href="#citation">BibTeX</a></nav></section><section class="abstract-copy" id="abstract"><h2>Abstract</h2><p data-pdf-page="1">Pre-trained 3D vision models have substantially advanced point cloud analysis, yet adapting them to downstream tasks via full fine-tuning is computationally expensive and storage-intensive. Parameter-Efficient Fine-Tuning (PEFT) offers a promising alternative by reducing both adaptation cost and storage burden. However, existing prompting-based approaches ignore the intrinsic geometric structures of point clouds, thereby limiting their adaptation capability. This limitation stems from their inability to encode both fine-grained geometric cues and coarse-grained structural semantics, as well as failing to propagate such information effectively through the model hierarchy.</p><p data-pdf-page="1">To address these challenges, we propose GAPrompt++, a multi-granular geometry-aware prompting method that provides richer geometric guidance for efficient 3D task adaptation. Specifically, we introduce a Point Shift Prompter that extracts multi-granular geometric features across different scales, enabling instance-specific geometric adjustments during adaptation. Next, a Keypoint Prompter adaptively generates point-level prompts to highlight local geometric saliency and fine-grained structural details. Furthermore, a Prompt Propagation mechanism injects these multi-granular geometric cues throughout the feature extraction hierarchy, strengthening the ability to capture essential geometric characteristics. Extensive experiments show that GAPrompt++ achieves state-of-the-art performance among prompting-based PEFT methods and even surpasses full fine-tuning across diverse benchmarks, while requiring less than 2% trainable parameters. In addition, to address the saturation of existing evaluation datasets, we construct two more challenging benchmarks derived from 3D Gaussian Splatting and Multi-View Stereo reconstruction, offering diverse and realistic point cloud scenarios to promote future research.</p></section><div class="opening-figure"><figure id="f2"><a aria-label="Open Figure 2 at full resolution" class="zoom" href="assets/paper/f2.png"><img alt="Figure 2. Prompt-to-input feature correspondence" fetchpriority="high" height="543" src="assets/paper/f2.png" width="907"/></a><figcaption><span>Figure 2 · <a href="paper.pdf#page=2">PDF p. 2</a></span><a href="assets/paper/f2.png">Full size ↗</a></figcaption></figure></div><section id="method"><h2>Method</h2><p data-pdf-page="4">To address this limitation, we propose GAPrompt++, a multi-granular geometry-aware prompting framework that integrates both local structural cues and global semantic priors to provide richer geometric guidance for efficient model adaptation.</p><figure id="f5"><a aria-label="Open Figure 5 at full resolution" class="zoom" href="assets/paper/f5.png"><img alt="Figure 5. Multi-granular geometry-aware prompting" height="981" loading="lazy" src="assets/paper/f5.png" width="1828"/></a><figcaption><span>Figure 5 · <a href="paper.pdf#page=5">PDF p. 5</a></span><a href="assets/paper/f5.png">Full size ↗</a></figcaption></figure>
+<h3>Point Shift Prompter</h3><p data-pdf-page="4">To capture both fine-grained geometric details and coarse structural semantics, we design a Point Shift Prompter that extracts multi-granular geometric features from the input point cloud. The fine-grained features are further processed by a shallow shift head to predict a coordinate shift for each point, enabling point-level geometric modulation.</p><h3>Keypoint Prompter</h3><p data-pdf-page="5">Unlike abstract prompt tokens, these keypoint prompts retain direct geometric correspondence with the underlying point cloud, guiding the model toward salient local structures and fine-grained geometric variations in inherently irregular and unstructured point cloud data.</p><p>Candidate regions are formed by farthest point sampling and nearest-neighbor grouping. A saliency score determines which candidate coordinates become prompts.</p>
+<h3>Prompt Propagation</h3><p data-pdf-page="6">Beyond the fine-grained point-level prompts, we introduce a Prompt Propagation mechanism to inject multi-granular geometric cues throughout the feature extraction hierarchy.</p><p class="source-row"><a class="paper-source" href="paper.pdf#page=4">Method in the paper · pp. 4–6</a></p></section>
+<section id="benchmarks"><h2>GSModel60 and uCO3D80</h2><p><a href="https://huggingface.co/datasets/zxAi/GSModel60">GSModel60</a> contains 13,847 objects in 60 categories. Its point samples come from reconstructed 3D Gaussian primitives. <a href="https://huggingface.co/datasets/zxAi/uCO3D80">uCO3D80</a> contains 20,464 objects in 80 categories derived from multi-view stereo. The two benchmarks expose the classifier to acquisition-dependent sampling and reconstruction artifacts that clean CAD surfaces do not reproduce.</p><div class="pair"><figure id="f3"><a aria-label="Open Figure 3 at full resolution" class="zoom" href="assets/paper/f3.png"><img alt="Figure 3. Gaussian primitives and sampled point clouds" height="536" loading="lazy" src="assets/paper/f3.png" width="904"/></a><figcaption><span>Figure 3 · <a href="paper.pdf#page=3">PDF p. 3</a></span><a href="assets/paper/f3.png">Full size ↗</a></figcaption></figure><figure id="f4"><a aria-label="Open Figure 4 at full resolution" class="zoom" href="assets/paper/f4.png"><img alt="Figure 4. Multi-view stereo reconstructions and point samples" height="529" loading="lazy" src="assets/paper/f4.png" width="904"/></a><figcaption><span>Figure 4 · <a href="paper.pdf#page=3">PDF p. 3</a></span><a href="assets/paper/f4.png">Full size ↗</a></figcaption></figure></div><p>The upper and lower rows of each original figure show different representations of the same objects. <a href="evidence.html#t1">Table I</a> records the data sources alongside existing benchmarks.</p></section>
+<section id="results"><h2>Conference and journal architectures</h2><p data-pdf-page="14">To quantify the contribution of the extension, we conduct a component-wise comparison with the conference-version architecture in Table IX. Specifically, we replace the original Point Prompt, single-granular Point Shift Prompter, and single-granular Prompt Propagation with the Keypoint Prompter and their multi-granular counterparts. The results show that each extension consistently improves over its conference-version counterpart.</p><figure id="t9"><a aria-label="Open Table IX at full resolution" class="zoom" href="assets/paper/t9.png"><img alt="Table IX. Conference and journal architectures under matched settings" height="480" loading="lazy" src="assets/paper/t9.png" width="1828"/></a><figcaption><span>Table IX · <a href="paper.pdf#page=13">PDF p. 13</a></span><a href="assets/paper/t9.png">Full size ↗</a></figcaption></figure>
+<h3>Voting, backbones and downstream tasks</h3><p>On ScanObjectNN PB_T50_RS the journal summary reports 95.07% without voting and 95.14% with voting. On the reconstructed benchmarks the corresponding non-voted scores are 91.61% for GSModel60 and 76.47% for uCO3D80. Use <a href="evidence.html#t2">Table II</a> to distinguish the two inference protocols and <a href="evidence.html#t3">Table III</a> for comparisons within a backbone.</p>
+<p>The experiments also test point cloud transfer from DINOv3 and CLIP-Lang (<a href="evidence.html#t4">Table IV</a>). Beyond object classification, the paper evaluates part segmentation, scene semantic segmentation, and outdoor 3D detection. Their metrics differ: the scene table reports mIoU, mAcc and allAcc, while nuScenes detection uses mAP and NDS. For compute-sensitive comparisons, <a href="evidence.html#t11">Table XI</a> reports latency and memory alongside trainable parameters.</p></section><section id="resources"><h2>Resources and related work</h2><p>Download <a href="https://huggingface.co/datasets/zxAi/GSModel60">GSModel60</a> and <a href="https://huggingface.co/datasets/zxAi/uCO3D80">uCO3D80</a> from the authors’ dataset cards. The <a href="https://github.com/PKU-OV3-LAB/GAPromptPlus/blob/main/docs/PRETRAINED_MODELS.md">weight inventory</a> distinguishes available upstream backbones from pending releases, including GAPrompt++ downstream checkpoints.</p><p>The <a href="../ICML2025-GAPrompt/index.html">ICML 2025 paper</a> introduced Point Prompt, Point Shift Prompter and Prompt Propagation. The journal version replaces the shared point coordinates with instance-specific keypoints and extends geometric conditioning to several scales. <a href="evidence.html#t9">Table IX</a> compares the two architectures under matched settings.</p><p><a href="evidence.html">All original figures and tables →</a></p></section>
+<section id="citation"><h2>Citation</h2><pre aria-label="BibTeX" id="entry"><code>@article{ai2026gapromptplus,
+  title = {{GAPrompt++}: Multi-Granular Geometry-Aware Point Cloud Prompt for {3D} Vision Model},
+  author = {Ai, Zixiang and Cui, Zhenyu and Guo, Yufei and Qiang, Wenwen and Chen, Lei and Lu, Jiwen and Zhou, Jiahuan},
+  journal = {IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  year = {2026},
+  volume = {48},
+  number = {12},
+  pages = {17707--17724},
+  doi = {10.1109/TPAMI.2026.3729984},
+  url = {https://doi.org/10.1109/TPAMI.2026.3729984}
+}</code></pre>
+<div class="bib-tools"><a download="" href="citation.bib">Download .bib</a> <button hidden="" id="copy" type="button">Copy BibTeX</button><span aria-live="polite" id="copy-status"></span></div></section></main><footer><span>GAPrompt++ · IEEE TPAMI 2026</span><nav><a href="paper.json">Paper JSON</a> <a href="data/results.json">Results JSON</a> <a href="llms.txt">Plain text</a></nav></footer></body></html>
