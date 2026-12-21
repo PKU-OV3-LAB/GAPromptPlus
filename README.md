@@ -20,12 +20,12 @@
 </div>
 
 <p align="center">
-  <a href="https://azx030512.github.io/papers/gaprompt-plus/"><strong>Project page</strong></a> &nbsp;·&nbsp;
   <sup>*</sup>Equal contribution&emsp;
   <sup>†</sup>Corresponding author
 </p>
 
 <p align="center">
+  <a href="https://azx030512.github.io/papers/gaprompt-plus/"><img src="https://img.shields.io/badge/Project-Page-4285F4.svg?logo=googlechrome&amp;logoColor=white" alt="Project Page"></a>
   <a href="https://github.com/PKU-OV3-LAB/GAPromptPlus"><img src="https://img.shields.io/badge/Code-GitHub-181717.svg?logo=github" alt="GitHub"></a>
   <a href="https://ieeexplore.ieee.org/document/11676080"><img src="https://img.shields.io/badge/Paper-IEEE%20TPAMI-00629B.svg?logo=ieee" alt="IEEE TPAMI"></a>
   <a href="https://github.com/zhoujiahuan1991/ICML2025-GAPrompt"><img src="https://img.shields.io/badge/Previous-GAPrompt-4B3FE3.svg" alt="GAPrompt"></a>
